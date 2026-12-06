@@ -32,7 +32,7 @@ Personal site of Mir Sameer Irfan: selected work, experience and writing. Built 
 
 ### Prerequisites
 
-- Node.js (v18 or higher)
+- Node.js 22.23.4 or newer (CI uses Node.js 24)
 - npm or yarn
 
 ### Installation Steps
