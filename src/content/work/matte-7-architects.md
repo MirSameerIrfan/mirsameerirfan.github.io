@@ -1,5 +1,7 @@
 ---
 title: "Matte 7 Architects"
+challenge: "Keeping publishing rights with the studio"
+solution: "The quiz and publishing tools share a sign-in system. I added a PostgreSQL check so only studio admins can edit projects or read enquiries."
 summary: "Website and content system for a Hyderabad architecture studio, with an admin area the founders run themselves."
 year: 2026
 role: "Full-stack development"

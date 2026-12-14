@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import SkillIcon from "../components/SkillIcon.astro";
+import SkillNames from "../components/SkillNames.astro";
+import { SKILLS } from "../consts";
+---
+
+<Base title="Skills" description="My AI engineering stack includes Python, OpenAI Platform, Anthropic Platform and Amazon Bedrock. See how I build agents, test retrieval and run cloud applications.">
+  <h1>Technical skills</h1>
+  <div class="skill-areas">
+    {SKILLS.map(({ id, group, items, example, link, details }) => (
+      <section class="skill" id={id}>
+        <SkillIcon name={id} />
+        <div>
+          <h2>{group}</h2>
+          <details>
+            <summary>
+              <span class="key-tools"><SkillNames items={items} /></span>
+              <span class="tool-toggle">
+                <span class="show-tools">More tools</span>
+                <span class="hide-tools">Fewer tools</span>
+                <span class="sr-only"> for {group}</span>
+              </span>
+            </summary>
+            <dl class="tool-list">
+              {details.map(({label, tools}) => (
+                <div><dt>{label}</dt><dd><SkillNames items={tools} /></dd></div>
+              ))}
+            </dl>
+          </details>
+          <p>{example}</p>
+          {link.href.startsWith("https://") ? (
+            <a class="skill-proof" href={link.href} target="_blank" rel="noopener">{link.label} ↗</a>
+          ) : (
+            <a class="skill-proof" href={link.href}>{link.label} →</a>
+          )}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

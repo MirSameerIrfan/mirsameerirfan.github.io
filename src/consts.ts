@@ -1,107 +1,151 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
-
 export const SITE = {
   name: "Mir Sameer Irfan",
-  role: "Engineer · Enterprise AI & full-stack",
+  role: "AI Engineer",
   location: "St. Catharines, ON",
-  timeZone: "America/Toronto",
-  // Where "get in touch" links point. No email or phone is published on this site.
   contact: "https://www.linkedin.com/in/mirsameerirfan/",
+  resume: "/Mir-Sameer-Irfan-Resume.pdf",
   description:
-    "Engineer with 5+ years across software development and production troubleshooting. Builds in TypeScript, Java and Python, and takes failures on an enterprise AI platform to root cause.",
+    "Mir Sameer Irfan is an AI engineer in Ontario who builds AI tools with Python, connects agents through MCP and tests retrieval-augmented generation (RAG) systems.",
 };
 
-// Kept for the RSS feed
-export const SITE_TITLE = SITE.name;
-export const SITE_DESCRIPTION = SITE.description;
-
 export const NAV = [
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/blog", label: "Writing" },
-  { href: "#contact", label: "Contact" },
-];
+  { href: "/", label: "Home", icon: "home" },
+  { href: "/skills/", label: "Skills", icon: "code" },
+  { href: "/experience/", label: "Experience", icon: "briefcase" },
+  { href: "/work/", label: "Projects", icon: "folder" },
+  { href: "/blog/", label: "Writing", icon: "pen" },
+] as const;
 
 export const SOCIALS = [
   { href: "https://github.com/MirSameerIrfan", label: "GitHub" },
-  { href: "https://www.linkedin.com/in/mirsameerirfan/", label: "LinkedIn" },
-  { href: "https://x.com/Mirsameer_", label: "X" },
+  { href: SITE.contact, label: "LinkedIn" },
 ];
 
-export const FOCUS = [
+// Items are always visible on both pages. Details expand on the Skills page.
+export const SKILLS = [
   {
-    title: "Build",
-    text: "React and TypeScript frontends and Java/Spring Boot APIs for client projects, Python automation that runs on every new ticket, and a multi-agent system that investigates incidents before a human does.",
-    items: ["TypeScript", "React", "Java / Spring Boot", "Python", "LLM agents & MCP"],
+    id: "languages",
+    group: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "Java", "SQL", "Bash"],
+    example: "At Accenture, my Python scripts run health checks on every new ticket. I also wrote a Python test suite that scores my support bot’s answers.",
+    link: { label: "Read my Python code on GitHub", href: "https://github.com/MirSameerIrfan/support-rag-eval/blob/main/eval/run_eval.py" },
+    details: [
+      { label: "Python libraries", tools: ["pandas", "NumPy", "Beautiful Soup"] },
+    ],
   },
   {
-    title: "Debug",
-    text: "Production failures taken to root cause: reproduce the problem, read the application code across the stack, query the database, and confirm or rule out each hypothesis.",
-    items: ["Docker", "Kubernetes", "gRPC", "PostgreSQL", "REST, SSO & SCIM"],
+    id: "platforms",
+    group: "AI platforms & models",
+    items: ["OpenAI Platform", "Anthropic Platform", "Amazon Bedrock", "Azure AI Foundry", "Claude", "Gemini"],
+    example: "I used Gemini to grade a support bot’s answers, then compared its scores with my own to see which mistakes it missed.",
+    link: { label: "How I checked the grader", href: "/work/support-rag-eval/#can-i-trust-the-automatic-grading" },
+    details: [
+      { label: "Model operations", tools: ["Model registries", "Model deployment"] },
+    ],
   },
   {
-    title: "Operate",
-    text: "Linux servers, containers and the network around them, watched through logs and metrics, with incidents led end to end and written up afterwards.",
-    items: ["Linux", "DNS & TLS", "Nginx", "ELK Stack", "Datadog"],
+    id: "automation",
+    group: "Agents & automation",
+    items: ["MCP", "Copilot Studio", "n8n", "Multi-agent systems", "Prompt engineering", "AI guardrails"],
+    example: "I built a triage agent that sorts new tickets and an MCP tool that lets agents search past incidents and troubleshooting guides.",
+    link: { label: "My work at Accenture", href: "/experience/" },
+    details: [
+      { label: "Agent workflows", tools: ["LLM agents", "Ticket triage", "Incident investigation"] },
+      { label: "Integrations", tools: ["Webhooks", "Postman", "JSON", "XML"] },
+      { label: "Support tools", tools: ["Salesforce", "Zendesk", "Jira", "Linear", "ServiceNow", "Notion", "Incident management", "Runbooks"] },
+    ],
   },
-];
+  {
+    id: "evaluation",
+    group: "Search & evaluation",
+    items: ["RAG", "Vector databases", "Google Cloud Discovery Engine", "LLM evaluations", "MLflow", "pytest"],
+    example: "I built a support bot that searches help articles before it answers. My tests check which articles it finds and when it should say “I don’t know.”",
+    link: { label: "How I tested the bot’s answers", href: "/work/support-rag-eval/" },
+    details: [
+      { label: "Answer quality", tools: ["Citation tracking", "Human evaluation"] },
+      { label: "Data analysis", tools: ["Databricks", "Power BI", "Tableau", "Excel VBA"] },
+    ],
+  },
+  {
+    id: "development",
+    group: "Full-stack systems",
+    items: ["React", "Node.js", "Spring Boot", "PostgreSQL", "REST", "GraphQL", "gRPC"],
+    example: "I build web interfaces and the APIs behind them. For MoneyScope, I put credit cards, loans and recurring bills on one calendar.",
+    link: { label: "How I fixed a date bug in MoneyScope", href: "/work/moneyscope/" },
+    details: [
+      { label: "Web development", tools: ["TanStack Start", "Tailwind CSS", "Stripe", "Git"] },
+      { label: "Databases", tools: ["Prisma", "Supabase", "MySQL", "MongoDB", "SQL Server", "T-SQL"] },
+      { label: "Testing & debugging", tools: ["Vitest", "Chrome DevTools", "FullStory", "Sentry"] },
+    ],
+  },
+  {
+    id: "cloud",
+    group: "Cloud & DevOps",
+    items: ["AWS", "Azure", "Google Cloud", "Docker", "Kubernetes", "Terraform", "CI/CD", "GitHub Actions"],
+    example: "At Accenture, I investigate failures in AI services running on Kubernetes. I trace gRPC requests and check PostgreSQL to find where a request failed.",
+    link: { label: "My work in production support", href: "/experience/" },
+    details: [
+      { label: "Cloud services", tools: ["Azure Functions", "Key Vault", "EC2", "S3", "IAM", "CloudWatch", "Azure DevOps"] },
+      { label: "Monitoring", tools: ["Grafana", "Datadog", "ELK Stack", "Dynatrace"] },
+      { label: "Systems", tools: ["Linux", "Windows Server", "VMware", "KVM"] },
+      { label: "Networking", tools: ["DNS", "TCP/IP", "SSL/TLS", "SSH", "Tailscale", "VPN", "FortiGate", "Nginx", "Apache"] },
+      { label: "Identity & access", tools: ["SSO", "SAML", "OpenID Connect", "OAuth", "MFA", "SCIM", "RBAC", "Access approvals"] },
+      { label: "Directory services", tools: ["Microsoft Entra ID", "Okta", "Active Directory"] },
+    ],
+  },
+] as const;
 
-// Titles, dates and bullet points follow the résumé. Keep them in step with it.
 export const EXPERIENCE = [
   {
+    years: "2026–now",
     period: "Jan 2026 — Present",
     role: "Enterprise AI Support Engineer",
     company: "Accenture",
     place: "St. Catharines, ON",
-    summary:
-      "Root-cause work on an enterprise AI platform, including inference services on Docker and Kubernetes, plus Python triage tooling and a multi-agent incident investigation system.",
+    summary: "I rolled out a triage agent and a custom MCP tool to the whole team. The troubleshooting guides I wrote cut repeat escalations by",
+    highlight: "about 40%",
     points: [
-      "Take enterprise customer issues to root cause, including inference services running in Docker containers on Kubernetes that communicate over gRPC: reproduce the problem, read application code across the stack to locate the failure logic, and confirm or rule out hypotheses; run PostgreSQL queries to investigate data-level issues directly without waiting on engineering.",
-      "Write Python scripts for automated triage, system health inspection, data verification, and production validation that run on every new ticket, catching systemic issues early and reducing time to resolution.",
-      "Troubleshoot API integration, SSO/SCIM provisioning, and access control failures for developer-facing enterprise customers, resolving the majority without engineering involvement.",
-      "Synthesize recurring failures from ELK Stack and Datadog into structured bug reports with reproduction steps that engineering prioritizes within the sprint.",
-      "Built the team's runbook library from scratch covering the most common SSO, API, and instrumentation failure patterns, reducing repeat escalations by ~40%.",
-      "Built and operate a multi-agent incident investigation system: parallel LLM agents consume historical cases and SOPs with MCP-based tool access, surfacing resolution paths before a human investigates.",
+      "I built a multi-agent system that investigates incidents. Agents use my MCP tool to search past cases and procedures in parallel, then suggest fixes for an engineer to review.",
+      "I built a retrieval agent that finds the relevant troubleshooting guide for a case. I also added checks for sensitive data and inappropriate AI responses.",
+      "My Python scripts check system health and verify data on every new ticket.",
+      "I investigate failures in AI inference services running in Docker on Kubernetes. I trace gRPC requests, read application code and query PostgreSQL to isolate the cause.",
+      "I resolve most API, SSO, SCIM and access control issues directly. I use Grafana and Datadog to document recurring bugs for the engineering team.",
     ],
   },
   {
+    years: "2024–25",
     period: "Sep 2024 — Dec 2025",
     role: "IT Support Specialist",
     company: "SSCI IT Services",
     place: "Mississauga, ON",
-    summary:
-      "Root cause analysis for Docker-deployed SaaS applications and Linux servers: container logs, DNS, Apache and Nginx. Led response on two major incidents.",
+    summary: "I led the response to two major outages and maintained",
+    highlight: "95%+ customer satisfaction",
     points: [
-      "Provided SaaS application support for clients whose applications were mostly deployed on Docker: checked container health, read container logs, and traced failures to the cause, then escalated to engineering with a complete package (reproduction steps, logs, and analysis) only when genuinely needed.",
-      "Owned technical escalations across client accounts: diagnosed Linux server failures, DNS misconfigurations, Apache and Nginx outages, and permission conflicts through systematic root cause analysis; most cases resolved without reaching senior engineering.",
-      "Managed 80+ tickets per week (16–18 per day) in ServiceNow and Jira, maintaining 95%+ CSAT while consistently meeting SLA targets with accurate documentation and clean escalation handoffs.",
-      "Led major incident response for two large service disruptions, coordinating internal teams, maintaining client communication at an agreed update cadence, and delivering post-incident reports with zero account attrition.",
-      "Established a shared troubleshooting knowledge base and documentation standards that reduced time-to-resolve for recurring issues.",
+      "I handled more than 80 tickets a week in Zendesk, supporting Docker applications and Linux servers.",
+      "I diagnosed DNS, Apache, Nginx and permissions issues, and documented the fixes in a shared troubleshooting library.",
+      "During outages, I coordinated the response, kept clients updated and wrote post-incident reports. Both incidents ended with no lost accounts.",
     ],
   },
   {
+    years: "2022–23",
     period: "Jun 2022 — Apr 2023",
     role: "Customer Experience Quality Operations Associate",
     company: "Amazon Development Center",
     place: "Remote",
-    summary:
-      "Monitored high-volume CX platforms in a 24×7 global operation and turned failure patterns into workflow changes.",
-    points: [
-      "Monitored high-volume CX platforms in a 24×7 global operation, turning failure patterns into recommendations that tightened escalation workflows and reduced repeat failures.",
-    ],
+    summary: "I tracked recurring failures across customer experience platforms and recommended changes to escalation workflows",
+    points: [],
   },
   {
+    years: "2019–22",
     period: "Sep 2019 — Jun 2022",
     role: "Front End Developer",
     company: "Claro Software Solutions",
     place: "Hyderabad, India",
-    summary:
-      "Java/Spring Boot REST APIs and React/TypeScript frontends for client projects, from specification through production, including Stripe integrations.",
+    summary: "I built React interfaces and Spring Boot APIs. Testing and debugging helped cut post-release bugs by",
+    highlight: "20%",
     points: [
-      "Built Java/Spring Boot REST APIs and React/TypeScript frontends across multiple client projects, from specification through production deployment, and cut post-release bugs by 20% through testing and debugging.",
-      "Integrated and debugged Stripe end-to-end across multiple client deployments: traced payment flow failures, authentication errors, and webhook delivery issues from application code through API responses, resolving integration failures directly in live production environments.",
-      "Engineered reusable React and TypeScript component libraries that reduced production defect rates across client projects.",
+      "I built reusable React and TypeScript components for client projects and took Java APIs from specification through deployment.",
+      "I integrated Stripe payments and traced authentication errors, failed transactions and missing webhooks in production.",
     ],
   },
 ];
@@ -116,40 +160,5 @@ export const EDUCATION = [
     period: "2015 — 2019",
     title: "Bachelor of Engineering, Computer Science",
     school: "Osmania University, Hyderabad, India",
-  },
-];
-
-export const TOOLKIT = [
-  {
-    group: "Languages",
-    items: ["Python", "TypeScript & JavaScript", "Java / Spring Boot", "React", "Bash", "SQL", "Git"],
-  },
-  {
-    group: "Containers & orchestration",
-    items: ["Kubernetes", "Docker", "gRPC", "Containerized inference services"],
-  },
-  {
-    group: "Linux & networking",
-    items: ["Linux (Ubuntu)", "DNS", "TCP/IP", "SSL/TLS", "Nginx", "Apache", "FortiGate"],
-  },
-  {
-    group: "Cloud & infrastructure",
-    items: ["AWS (EC2, S3, IAM, CloudWatch)", "Azure", "Windows Server", "VMware", "KVM"],
-  },
-  {
-    group: "Databases",
-    items: ["PostgreSQL", "MySQL", "MongoDB"],
-  },
-  {
-    group: "APIs & integrations",
-    items: ["REST", "GraphQL", "Webhooks", "OAuth", "SSO", "SCIM"],
-  },
-  {
-    group: "Observability",
-    items: ["ELK Stack", "Datadog", "Grafana", "Dynatrace", "Sentry"],
-  },
-  {
-    group: "AI & automation",
-    items: ["Multi-agent workflows", "LLM orchestration", "RAG", "MCP", "n8n", "Prompt engineering"],
   },
 ];

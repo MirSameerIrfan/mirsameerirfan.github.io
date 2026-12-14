@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import Experience from "../components/Experience.astro";
+import { SITE } from "../consts";
+---
+<Base title="Experience" description="The AI agents and investigation tools I built at Accenture, plus my work in production support and full-stack development.">
+  <h1 class="section-heading">
+    Experience
+    <a href={SITE.resume} download data-astro-reload data-astro-prefetch="false">Download résumé (PDF) <span aria-hidden="true">↓</span></a>
+  </h1>
+  <Experience />
+  <a class="more" href="/about/">More about my background and education →</a>
+</Base>

@@ -1,0 +1,26 @@
+---
+import { EXPERIENCE } from "../consts";
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const jobs = compact ? EXPERIENCE.slice(0, 2) : EXPERIENCE;
+---
+
+<ol class:list={["jobs", { detailed: !compact }]}>
+  {jobs.map((job) => (
+    <li>
+      <span class="period">{job.years}</span>
+      <div>
+        <p class="position"><strong>{job.company}</strong> <span>· {job.role}</span></p>
+        {!compact && <p class="meta">{job.period} · {job.place}</p>}
+        <p>{job.summary}{job.highlight && <Fragment> <strong class="accent">{job.highlight}</strong></Fragment>}.</p>
+        {!compact && job.points.length > 0 && (
+          <ul class="bullets">
+            {job.points.map((point) => <li>{point}</li>)}
+          </ul>
+        )}
+      </div>
+    </li>
+  ))}
+</ol>
+{compact && <a class="more" href="/experience/">All {EXPERIENCE.length} roles →</a>}

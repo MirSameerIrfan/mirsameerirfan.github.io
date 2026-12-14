@@ -22,6 +22,9 @@ const work = defineCollection({
 		title: z.string(),
 		// One sentence shown in lists and under the title
 		summary: z.string(),
+		// Optional engineering note for the expandable project list.
+		challenge: z.string().optional(),
+		solution: z.string().optional(),
 		year: z.number(),
 		role: z.string(),
 		status: z.string().optional(),
@@ -30,7 +33,7 @@ const work = defineCollection({
 		order: z.number().default(99),
 		repo: z.string().url().optional(),
 		live: z.string().url().optional(),
-		// Screenshot; a typographic cover is generated when this is missing
+		// Optional screenshot on the full case study.
 		cover: image().optional(),
 		coverAlt: z.string().optional(),
 	}),

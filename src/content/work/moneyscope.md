@@ -1,5 +1,7 @@
 ---
 title: "MoneyScope"
+challenge: "Why a bill due on the 12th appeared on the 11th"
+solution: "The dashboard converted midnight UTC to local time. West of UTC, that moved the bill to the previous day. I preserved the calendar date and added tests for the payment calendar and weekly totals."
 summary: "A personal finance dashboard that puts every credit card, loan and recurring bill on one calendar, so nothing slips past its due date."
 year: 2026
 role: "Design and full-stack development"

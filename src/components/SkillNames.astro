@@ -1,0 +1,13 @@
+---
+interface Props { items: readonly string[] }
+const { items } = Astro.props;
+---
+
+{items.map((item, index) => (
+  <>{index > 0 && " "}<span>{item}{index < items.length - 1 && ","}</span></>
+))}
+
+<style>
+  /* Wrap between names so multi-word tools stay together. */
+  span { display: inline-block; }
+</style>

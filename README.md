@@ -1,6 +1,6 @@
 # mirsameerirfan.github.io
 
-Personal site of Mir Sameer Irfan: selected work, experience and writing. Built with Astro and Tailwind CSS, with no client-side framework.
+AI engineer Mir Sameer Irfan’s portfolio of AI tools, evaluation projects and full-stack applications. Built with Astro and Tailwind CSS, with no client-side framework.
 
 ## 🚀 Tech Stack
 
@@ -19,7 +19,7 @@ Personal site of Mir Sameer Irfan: selected work, experience and writing. Built 
 │   ├── components/     # Reusable Astro components
 │   ├── assets/         # Fonts and project screenshots
 │   ├── content/        # Blog posts (blog/) and case studies (work/)
-│   ├── scripts/        # site.ts: scroll reveals, cursor preview, hero dot field
+│   ├── scripts/        # site.ts: theme and accent preferences across navigation
 │   ├── layouts/        # Page layouts
 │   ├── pages/          # File-based routing pages
 │   ├── styles/         # Global styles
@@ -72,6 +72,20 @@ This site is deployed using **GitHub Pages**. The deployment is automated throug
 
 The site is available at: [https://mirsameerirfan.github.io](https://mirsameerirfan.github.io)
 
+## Updating the portfolio
+
+Edit `src/consts.ts` to update the profile, navigation, skills, experience, and education.
+The homepage highlights programming languages, AI platforms, agent development, evaluation, full-stack systems,
+cloud infrastructure and the two most recent roles.
+Each skill’s `items` appear on the homepage and `/skills/`. The example, link and expandable
+tool groups live on `/skills/`. The full work history lives at `/experience/`.
+
+The profile and Experience page share the public résumé at `public/Mir-Sameer-Irfan-Resume.pdf`.
+Replace that file to update both links. This copy uses LinkedIn and GitHub for contact.
+
+The default is charcoal with a gold accent. The header also offers a cream theme
+and four other accent colors. Preferences stay in the visitor's browser.
+
 ## 📝 Creating New Blog Posts
 
 Add new blog posts in the `src/content/blog/` directory. Both `.md` and `.mdx` files are supported.
@@ -92,7 +106,9 @@ Add a Markdown file in `src/content/work/`. It appears on the home page, on `/wo
 ```yaml
 ---
 title: 'Project name'
-summary: 'One sentence shown in lists and under the title'
+summary: 'One sentence describing the project'
+challenge: 'What went wrong?'  # optional teaser in the project list
+solution: 'How I solved it'    # optional details in the expandable entry
 year: 2026
 role: 'What you did'
 status: 'Live'                 # optional
@@ -105,7 +121,7 @@ coverAlt: 'What the screenshot shows'
 ---
 ```
 
-If `cover` is left out, a typographic cover is generated from the title and stack.
+If `cover` is left out, the case study flows directly from the project details to the article.
 
 ## ✨ Features
 

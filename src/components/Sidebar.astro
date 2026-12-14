@@ -1,0 +1,35 @@
+---
+import { NAV, SITE, SOCIALS } from "../consts";
+import Desk from "./Desk.astro";
+import Icon from "./Icon.astro";
+
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const active = (href: string) => href === "/" ? path === href : path.startsWith(href);
+---
+<aside class="sidebar">
+  <div class="sidebar-inner">
+    <a href="/about/" class="profile" aria-current={active("/about/") ? "page" : undefined} aria-label={`About ${SITE.name}, ${SITE.role}`}>
+      <Desk />
+      <div>
+        <strong>{SITE.name}</strong>
+        <span class="profile-role">{SITE.role}</span>
+        <span>{SITE.location}</span>
+      </div>
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      {NAV.map(({href, label, icon}) => (
+        <a href={href} aria-current={active(href) ? "page" : undefined}>
+          <Icon name={icon} />{label}
+        </a>
+      ))}
+    </nav>
+    <div class="socials">
+      {SOCIALS.map(({href, label}) => (
+        <a href={href} target="_blank" rel="noopener">{label} <span aria-hidden="true">↗</span></a>
+      ))}
+      <a href={SITE.resume} target="_blank" rel="noopener" data-astro-prefetch="false" aria-label="View résumé (PDF)">
+        Résumé <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</aside>

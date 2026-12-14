@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
 import Header from "../components/Header.astro";
+import Sidebar from "../components/Sidebar.astro";
 import Footer from "../components/Footer.astro";
 import displayFont from "../assets/fonts/bricolage.woff2?url";
 import bodyFont from "../assets/fonts/geist.woff2?url";
@@ -20,11 +21,22 @@ const ogImage = new URL("/og.png", Astro.site);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark" data-accent="gold">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="theme-color" content="#202025" />
+    <script is:inline>
+      // Restore the palette before the first paint, even on a deep link.
+      try {
+        const { theme, accent } = JSON.parse(localStorage.getItem("msi-appearance") || "{}");
+        const root = document.documentElement;
+        if (theme === "light") root.dataset.theme = theme;
+        if (["gold", "green", "rose", "lavender", "blue"].includes(accent)) root.dataset.accent = accent;
+      } catch {
+        // Storage may be disabled.
+      }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={SITE.name} href={new URL("rss.xml", Astro.site)} />
@@ -41,28 +53,28 @@ const ogImage = new URL("/og.png", Astro.site);
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name}, ${SITE.role}`} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <script is:inline>
-      document.documentElement.classList.add("js");
-    </script>
     <ClientRouter />
   </head>
   <body>
-    <a
-      href="#main"
-      class="label sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-fg focus:px-3 focus:py-2 focus:text-bg"
-    >
-      Skip to content
-    </a>
+    <a href="#main" class="skip">Skip to content</a>
     <Header />
-    <main id="main">
-      <slot />
-    </main>
-    <Footer />
+    <div class="shell layout">
+      <Sidebar />
+      <div class="content">
+        <main id="main" tabindex="-1">
+          <slot />
+        </main>
+        <Footer />
+      </div>
+    </div>
     <script>
       import "../scripts/site.ts";
     </script>
